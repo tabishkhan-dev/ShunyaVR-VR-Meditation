@@ -2,14 +2,20 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Networking;
+using TMPro;
 
 public class HuggingFaceSpeechRecognizer : MonoBehaviour
 {
     [Header("Settings")]
     public string huggingFaceToken = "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";
     public int recordDuration = 5;
+    public float apiTimeout = 20f;
+    public float retryDelay = 5f;
     public string triggerPhrase = "start meditation";
     public string nextSceneName = "SampleScene";
+
+    [Header("UI")]
+    public TMP_Text statusText;
 
     void Start()
     {
@@ -18,11 +24,15 @@ public class HuggingFaceSpeechRecognizer : MonoBehaviour
 
     IEnumerator RecordAndTranscribe()
     {
-        Debug.Log("Recording started...");
+        if (statusText != null)
+            statusText.text = "Listening...";
+
         AudioClip clip = Microphone.Start(null, false, recordDuration, 44100);
         yield return new WaitForSeconds(recordDuration);
         Microphone.End(null);
-        Debug.Log("Recording complete.");
+
+        if (statusText != null)
+            statusText.text = "Processing...";
 
         byte[] wavData = SavWav.ToByteArray(clip);
         yield return StartCoroutine(SendToHuggingFace(wavData));
@@ -31,7 +41,6 @@ public class HuggingFaceSpeechRecognizer : MonoBehaviour
     IEnumerator SendToHuggingFace(byte[] audioData)
     {
         string model = "openai/whisper-large-v3";
-
         string url = "https://api-inference.huggingface.co/models/" + model;
 
         UnityWebRequest request = new UnityWebRequest(url, "POST");
@@ -40,28 +49,51 @@ public class HuggingFaceSpeechRecognizer : MonoBehaviour
         request.SetRequestHeader("Authorization", "Bearer " + huggingFaceToken);
         request.SetRequestHeader("Content-Type", "audio/wav");
 
-        Debug.Log("Sending request to Hugging Face...");
-        yield return request.SendWebRequest();
+        float timer = 0f;
+        var async = request.SendWebRequest();
+
+        while (!async.isDone)
+        {
+            if (timer > apiTimeout)
+            {
+                Debug.LogError("Request timed out.");
+                if (statusText != null)
+                    statusText.text = "Timed out. Retrying...";
+                yield return new WaitForSeconds(retryDelay);
+                StartCoroutine(RecordAndTranscribe());
+                yield break;
+            }
+            timer += Time.deltaTime;
+            yield return null;
+        }
 
         if (request.result == UnityWebRequest.Result.Success)
         {
             string response = request.downloadHandler.text;
-            Debug.Log("Transcription response: " + response.ToLower());
+            string responseLower = response.ToLower();
 
-            if (response.ToLower().Contains(triggerPhrase))
+            if (statusText != null)
+                statusText.text = "You said: " + responseLower;
+
+            if (responseLower.Contains(triggerPhrase))
             {
-                Debug.Log("Trigger phrase detected. Loading next scene...");
                 SceneManager.LoadScene(nextSceneName);
             }
             else
             {
-                Debug.Log("Trigger phrase not found. Listening again...");
+                if (statusText != null)
+                    statusText.text = "Did not catch the trigger. Listening again...";
+                yield return new WaitForSeconds(retryDelay);
                 StartCoroutine(RecordAndTranscribe());
             }
         }
         else
         {
-            Debug.LogError("Error calling Hugging Face API: " + request.error);
+            Debug.LogError("API Error: " + request.error);
+            if (statusText != null)
+                statusText.text = "API error. Retrying...";
+            yield return new WaitForSeconds(retryDelay);
+            StartCoroutine(RecordAndTranscribe());
         }
     }
 }
