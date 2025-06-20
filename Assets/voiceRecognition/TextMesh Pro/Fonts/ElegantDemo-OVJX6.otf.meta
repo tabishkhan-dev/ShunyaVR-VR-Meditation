@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5d2ff55f966cdb44cb5b5e8d4bddc1c6
+guid: 3c553aeb1b9f60041be250e42df56325
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Raleway
+  - Elegant DEMO
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

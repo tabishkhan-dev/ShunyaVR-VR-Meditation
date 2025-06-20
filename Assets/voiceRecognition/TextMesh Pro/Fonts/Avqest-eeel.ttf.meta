@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 700ac24e280bb6f45b9cbdce968806ee
+guid: f5b7e7bd34c1fea439837dff0484b04a
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Raleway
+  - AvQest
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
