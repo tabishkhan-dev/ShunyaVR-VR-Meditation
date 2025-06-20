@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.huggingface.api": "https://github.com/huggingface/unity-api.git",
     "com.meta.xr.sdk.all": "74.0.3",
     "com.siccity.gltfutility": "https://github.com/Siccity/GLTFUtility.git",
     "com.unity.ai.navigation": "2.0.7",

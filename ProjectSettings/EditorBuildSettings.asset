@@ -8,6 +8,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/voiceRecognition/voice menu scene.unity
+    guid: 80e11c07ab49f2f4e87392ec8d855fcf
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 8b56ef3e31ecea8468ff6a89a0581aa4, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
