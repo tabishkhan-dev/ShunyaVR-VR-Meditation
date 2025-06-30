@@ -1,0 +1,2 @@
+D:\khantab\shunyavr\vr-mediatation\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+D:\khantab\shunyavr\vr-mediatation\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt
