@@ -699,7 +699,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: VR Meditation
+  m_text: Shunya VR
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e0d7d2dd8a3c4e74ca31ffe53aeb520b, type: 2}
   m_sharedMaterial: {fileID: 6776306531092002520, guid: e0d7d2dd8a3c4e74ca31ffe53aeb520b, type: 2}
