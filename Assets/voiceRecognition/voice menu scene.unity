@@ -517,7 +517,7 @@ MonoBehaviour:
   retryDelay: 5
   triggerPhrase: start meditation
   nextSceneName: SampleScene
-  statusText: {fileID: 1912774347}
+  statusText: {fileID: 0}
 --- !u!4 &1263240067
 Transform:
   m_ObjectHideFlags: 0
