@@ -52,8 +52,7 @@ public static class SavWav
         for (i = samples.Count - 1; i > 0; i--)
         {
             if (Mathf.Abs(samples[i]) > min) break;
-        }
-        samples.RemoveRange(i, samples.Count - i);
+       
 
         var clip = AudioClip.Create("TempClip", samples.Count, channels, hz, stream);
         clip.SetData(samples.ToArray(), 0);
@@ -96,9 +95,7 @@ public static class SavWav
         var channels = clip.channels;
         var samples = clip.samples;
 
-        fileStream.Seek(0, SeekOrigin.Begin);
-        Byte[] riff = System.Text.Encoding.UTF8.GetBytes("RIFF");
-        fileStream.Write(riff, 0, 4);
+      
 
         Byte[] chunkSize = BitConverter.GetBytes(fileStream.Length - 8);
         fileStream.Write(chunkSize, 0, 4);
@@ -128,42 +125,8 @@ public static class SavWav
         UInt16 blockAlign = (ushort)(channels * 2);
         fileStream.Write(BitConverter.GetBytes(blockAlign), 0, 2);
 
-        UInt16 bps = 16;
-        Byte[] bitsPerSample = BitConverter.GetBytes(bps);
-        fileStream.Write(bitsPerSample, 0, 2);
-
-        Byte[] datastring = System.Text.Encoding.UTF8.GetBytes("data");
-        fileStream.Write(datastring, 0, 4);
-
-        Byte[] subChunk2 = BitConverter.GetBytes(samples * channels * 2);
-        fileStream.Write(subChunk2, 0, 4);
-    }
-
-    // ? NEW: Converts AudioClip to byte[] for Hugging Face API
-    public static byte[] ToByteArray(AudioClip clip)
-    {
-        using (var memoryStream = new MemoryStream())
-        {
-            var samples = new float[clip.samples];
-            clip.GetData(samples, 0);
-
-            Int16[] intData = new Int16[samples.Length];
-            Byte[] bytesData = new Byte[samples.Length * 2];
-            int rescaleFactor = 32767;
-
-            for (int i = 0; i < samples.Length; i++)
-            {
-                intData[i] = (short)(samples[i] * rescaleFactor);
-                Byte[] byteArr = BitConverter.GetBytes(intData[i]);
-                byteArr.CopyTo(bytesData, i * 2);
-            }
-
-            WriteWavHeader(memoryStream, clip, bytesData.Length);
-            memoryStream.Write(bytesData, 0, bytesData.Length);
-
-            return memoryStream.ToArray();
-        }
-    }
+  
+    
 
     // Helper for in-memory WAV
     private static void WriteWavHeader(Stream stream, AudioClip clip, int dataLength)

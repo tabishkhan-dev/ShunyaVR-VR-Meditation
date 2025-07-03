@@ -7,7 +7,7 @@ using TMPro;
 public class HuggingFaceSpeechRecognizer : MonoBehaviour
 {
     [Header("Settings")]
-    public string huggingFaceToken = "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";
+    public string huggingFaceToken = "hf_DUMGMmqvfmUFDihsahdhHS&*2UEQolRNZR";
     public int recordDuration = 4;
     public float apiTimeout = 20f;
     public float retryDelay = 5f; //times before it retries
@@ -98,7 +98,7 @@ public class HuggingFaceSpeechRecognizer : MonoBehaviour
         request.SetRequestHeader("Content-Type", "audio/wav");
 
         float timer = 0f;
-        var async = request.SendWebRequest();
+        
 
         while (!async.isDone)
         {
