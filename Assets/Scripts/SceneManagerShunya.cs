@@ -163,7 +163,7 @@ public class SceneManagerShunya : MonoBehaviour
         }
 
         float endVODuration = (endvoSource != null && endvoSource.clip != null) ? endvoSource.clip.length : 0f;
-        yield return new WaitForSeconds(endVODuration + 4f);
+        yield return new WaitForSeconds(endVODuration + 3.5f);
 
         GoBackToMainMenu();
     }
